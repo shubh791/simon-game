@@ -1,0 +1,388 @@
+/* =====================
+   GLOBAL
+===================== */
+body {
+  margin: 0;
+  text-align: center;
+  background: radial-gradient(circle at top, #022859, #011F3F);
+  font-family: 'Press Start 2P', cursive;
+  color: #fff;
+}
+
+/* =====================
+   TOP LEVEL BAR
+===================== */
+.top-bar {
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #000428, #004e92);
+}
+
+.level-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#level-text {
+  font-size: 11px;
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+
+.level-label {
+  font-size: 12px;
+  color: #f9ca24;
+}
+
+/* ENERGY BAR */
+.level-bar {
+  width: 120px;
+  height: 8px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#level-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #00ffcc, #00b894);
+  transition: width 0.4s ease;
+}
+
+/* =====================
+   TITLE
+===================== */
+#level-title {
+  margin: 40px 0;
+  font-size: 2.5rem;
+  color: #FEF2BF;
+  text-shadow: 0 0 12px rgba(254,242,191,0.6);
+}
+
+/* =====================
+   GAME BOARD
+===================== */
+.game-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 420px;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+}
+
+/* =====================
+   BUTTONS
+===================== */
+.btn {
+  width: 180px;
+  height: 180px;
+  margin: 15px;
+  border-radius: 20%;
+  border: 8px solid #000;
+  cursor: pointer;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+}
+
+.red    { background: linear-gradient(145deg, #ff4d4d, #cc0000); }
+.green  { background: linear-gradient(145deg, #4cd137, #009432); }
+.blue   { background: linear-gradient(145deg, #4bcffa, #0652dd); }
+.yellow { background: linear-gradient(145deg, #feca57, #e1b12c); }
+
+/* =====================
+   PRESS EFFECT
+===================== */
+.pressed {
+  transform: scale(0.95);
+  box-shadow: 0 0 30px white;
+}
+
+/* =====================
+   INSTRUCTION TEXT
+===================== */
+.instruction-box {
+  margin-top: 25px;
+  height: 40px;
+}
+
+#instruction-text {
+  font-size: 20px;
+  color: #00f5ff;
+  text-shadow: 0 0 15px rgba(0,245,255,0.9);
+  animation: glow 1.5s infinite alternate;
+  transition: opacity 0.8s ease;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px #00f5ff; }
+  to   { text-shadow: 0 0 25px #00f5ff; }
+}
+
+/* =====================
+   GAME OVER
+===================== */
+.game-over {
+  background: red;
+}
+
+/* =====================
+   HOW TO PLAY
+===================== */
+.how-to-play {
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  background: rgba(0,0,0,0.4);
+  border-radius: 15px;
+  text-align: left;
+}
+
+.how-to-play h2 {
+  text-align: center;
+  color: #f0932b;
+}
+
+.how-to-play li {
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media (max-width: 768px) {
+  .btn {
+    width: 140px;
+    height: 140px;
+  }
+}
+/* SCORE */
+.score-board {
+  margin-top: 10px;
+  font-size: 14px;
+  color: gold;
+}
+
+/* FLOATING SCORE */
+#score-float {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 40px;
+  color: gold;
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
+
+@keyframes scorePop {
+  0% { opacity: 0; transform: translate(-50%, 0); }
+  50% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -80px); }
+}
+
+/* PHASE OVERLAY */
+#phase-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+#phase-overlay h1 {
+  font-size: 32px;
+  color: #00ffcc;
+  animation: glow 1.5s infinite alternate;
+}
+
+/* RESTART */
+#restart-btn {
+  display: none;
+  margin: 20px auto;
+  padding: 10px 20px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.game-footer {
+  margin-top: 40px;
+  padding: 15px;
+  font-size: 10px;
+  color: #aaa;
+  text-align: center;
+  opacity: 0.8;
+}
+/* mobile*/
+@media (max-width: 480px) {
+
+  #level-title {
+    font-size: 1.4rem;
+    margin: 20px 10px;
+  }
+
+  .container {
+    width: 90%;
+  }
+
+  .btn {
+    width: 110px;
+    height: 110px;
+    margin: 10px;
+  }
+
+  #instruction-text {
+    font-size: 14px;
+  }
+
+  .score-board {
+    font-size: 12px;
+  }
+
+  #phase-text {
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .game-footer {
+    font-size: 9px;
+  }
+}
+
+/* tablet*/
+@media (max-width: 768px) {
+
+  #level-title {
+    font-size: 1.8rem;
+  }
+
+  .container {
+    width: 80%;
+  }
+
+  .btn {
+    width: 130px;
+    height: 130px;
+  }
+
+  #instruction-text {
+    font-size: 16px;
+  }
+}
+/* small desktop*/
+@media (max-width: 1024px) {
+
+  .container {
+    width: 65%;
+  }
+
+  .btn {
+    width: 160px;
+    height: 160px;
+  }
+
+  #level-title {
+    font-size: 2.2rem;
+  }
+}
+/* laptop */
+@media (min-width: 1025px) {
+
+  .container {
+    width: 50%;
+  }
+
+  .btn {
+    width: 180px;
+    height: 180px;
+  }
+}
+/* large screen 2k+ */
+@media (min-width: 1600px) {
+
+  .container {
+    width: 40%;
+  }
+
+  .btn {
+    width: 200px;
+    height: 200px;
+  }
+
+  #level-title {
+    font-size: 3rem;
+  }
+}
+.headline-animate {
+  animation: slideHeadline 0.8s ease forwards;
+}
+
+@keyframes slideHeadline {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+/* =========================
+   INTRO BANNER
+========================= */
+/* =========================
+   INTRO BANNER (GOLDEN)
+========================= */
+#intro-banner {
+  position: fixed;
+  top: 25%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Press Start 2P', cursive;
+  font-size: 28px;
+  color: #FFD700; /* GOLD */
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 1000;
+  text-shadow:
+    0 0 8px #FFD700,
+    0 0 20px #ffae00,
+    0 0 35px #ff8c00;
+}
+
+/* slide + glow (2s duration) */
+.show-intro {
+  animation: introSlideGlow 2s ease forwards;
+}
+
+@keyframes introSlideGlow {
+  0% {
+    opacity: 0;
+    transform: translate(-80%, 0);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-20%, 0);
+  }
+}

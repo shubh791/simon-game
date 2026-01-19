@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simon Game</title>
+
+  <!-- Mobile responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Retro game font -->
+  <link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- =====================
+       TOP BAR (LEVEL ENERGY)
+  ====================== -->
+  <div class="top-bar">
+    <div class="level-container">
+      <span class="level-label">LEVEL</span>
+      <div class="level-bar">
+        <div id="level-fill"></div>
+      </div>
+    </div>
+  </div>
+  <span id="level-text">Phase 1 • Level 1</span>
+
+
+  <!-- =====================
+       GAME TITLE / GREETING
+  ====================== -->
+  <h1 id="level-title">Simon Game</h1>
+  <div id="intro-banner"></div>
+
+
+  <!-- =====================
+       GAME BUTTONS
+  ====================== -->
+  <main class="game-wrapper">
+    <div class="container">
+
+      <div class="row">
+        <div id="green" class="btn green"></div>
+        <div id="red" class="btn red"></div>
+      </div>
+
+      <div class="row">
+        <div id="yellow" class="btn yellow"></div>
+        <div id="blue" class="btn blue"></div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- SCORE -->
+<div class="score-board">
+  Score: <span id="score">0</span>
+  | High Score: <span id="high-score">0</span>
+</div>
+
+<!-- FLOATING SCORE -->
+<div id="score-float">+2</div>
+
+<!-- PHASE OVERLAY -->
+<div id="phase-overlay">
+  <h1 id="phase-text"></h1>
+</div>
+
+<!-- RESTART BUTTON -->
+<button id="restart-btn">Restart Game</button>
+
+
+  <!-- =====================
+       INSTRUCTION TEXT
+  ====================== -->
+  <div class="instruction-box">
+    <span id="instruction-text">Press any key to start</span>
+  </div>
+
+  <!-- =====================
+       HOW TO PLAY SECTION
+  ====================== -->
+  <section class="how-to-play">
+    <h2>🎯 How to Play</h2>
+    <ul>
+     <ul>
+  <li>Press any key to start the game</li>
+  <li>Watch the color pattern carefully</li>
+  <li>Repeat the same sequence by clicking the buttons</li>
+  <li>There are <strong>10 phases</strong> in the game</li>
+  <li>Each phase contains <strong>5 levels</strong></li>
+  <li>Complete all phases to finish the game</li>
+  <li>Wrong click ends the game</li>
+</ul>
+
+    </ul>
+  </section>
+
+  <!-- =====================
+       JS FILES
+  ====================== -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+  <script src="game.js"></script>
+
+</body>
+<footer class="game-footer">
+  © Game developed by <strong>Shubham Panghal</strong> | All rights reserved
+</footer>
+
+</html>
